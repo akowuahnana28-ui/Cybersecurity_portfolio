@@ -1,0 +1,122 @@
+============================================================
+ NETWORK FOOTPRINT REPORT
+============================================================
+
+Analyst:        [Nana Akowuah]
+Analysis Date:  [23rd November,2026]
+Engagement:     Passive Reconnaissance of [Target Domain]
+Methodology:    DNS > WHOIS > Certificates > Technology
+
+
+------------------------------------------------------------
+ 1. TARGET SUMMARY
+------------------------------------------------------------
+
+Domain:          [northwind-threads.example]
+Description:     [Small online clothing retailer selling direct to consumers]
+Reason chosen:   [Representative small e-commerce footprint: managed storefront, third-party email, and a typical mix of legacy and forgotten assets]
+Scope:           Passive reconnaissance only — public sources
+                 only, no scanning, no probing, no interaction
+                 with target infrastructure beyond a normal browser visit
+
+
+------------------------------------------------------------
+ 2. EXECUTIVE SUMMARY
+------------------------------------------------------------
+
+[Northwind Threads runs a Shopify storefront behind Cloudflare, 
+with Cloudflare also hosting authoritative DNS and Google Workspace handling mail. 
+Certificate transparency logs revealed six hostnames, 
+including a staging environment that still resolves publicly to a non-Cloudflare address, 
+which exposes a likely origin host outside the CDN. Email authentication is partially deployed: 
+SPF is present but DMARC is set to monitor-only, leaving the brand open to spoofing. 
+Overall the footprint is typical for a business of this size, 
+with two medium-severity findings worth prompt attention.]
+
+
+------------------------------------------------------------
+ 3. DNS RECORDS
+------------------------------------------------------------
+
+A record(s):       [e.g. 104.21.45.182, 172.67.198.74
+                   — both Cloudflare-owned ranges]
+MX record(s):      [e.g. aspmx.l.google.com — Google Workspace]
+NS record(s):      [e.g. dana.ns.cloudflare.com,
+                   ed.ns.cloudflare.com — Cloudflare DNS]
+TXT record(s):     [e.g. SPF: v=spf1 include:_spf.google.com ~all
+                   Google site verification token]
+Other notable:     [e.g. CNAME for shopify-store.myshopify.com]
+
+
+------------------------------------------------------------
+ 4. WHOIS
+------------------------------------------------------------
+
+Registrar:         [Namecheap, Inc.]
+Registration date: [3 March 2022]
+Expiration date:   [19 January 2026]
+Registrant:        [Redacted for privacy (registrar privacy service)]
+Contact email:     [Redacted for privacy (forwarding address)]
+Domain age:        [4 years, 8 months]
+
+
+------------------------------------------------------------
+ 5. CERTIFICATE TRANSPARENCY
+------------------------------------------------------------
+
+Total certs issued: [38]
+CA used most:       [Let's Encrypt (29 certificates, automated 90-day renewal)]
+Subdomains found:   [list any interesting subdomains, e.g.
+                     - www.example-shop.com
+                     - shop.example-shop.com
+                     - staging.example-shop.com
+                     - admin.example-shop.com]
+                     ]
+Notable findings:   [e.g. staging.example-shop.com appears
+                     active and publicly resolvable — common
+                     forgotten-environment exposure pattern]
+]
+
+
+------------------------------------------------------------
+ 6. TECHNOLOGY PROFILE
+------------------------------------------------------------
+
+Server software:   [Cloudflare (server header and IP ranges)]
+CMS/framework:     [WordPress 6.3.2 (disclosed in the page's generator meta tag)]
+Analytics:         [Google Analytics 4, Meta Pixel]
+Hosting provider:  [Unidentified VPS provider]
+Other tech:        [Hotjar session recording]
+
+
+------------------------------------------------------------
+ 7. OBSERVATIONS
+------------------------------------------------------------
+
+[The most notable issue is the staging environment. 
+Its certificate is renewed regularly and its DNS record points straight at a server outside the CDN, 
+so it is both live and bypasses the protections applied to the main site. 
+Email security is the second theme: 
+SPF and DMARC are present, but a monitor-only DMARC policy means spoofed messages 
+claiming to be from the brand are still likely to be delivered. 
+Remaining findings are low severity and mostly configuration hygiene. 
+Domain registration details look healthy and unremarkable, consistent with a legitimate, established operation.]
+
+
+------------------------------------------------------------
+ 8. RECOMMENDATIONS
+------------------------------------------------------------
+
+If briefing the target's security team:
+  [ ] [Assess staging.example-shop.com for inadvertent
+          information disclosure; restrict to authenticated
+          access or remove from public DNS]
+  [ ] [Confirm Shopify origin IP is not publicly reachable
+          outside of Cloudflare]
+  [ ] [Review WHOIS privacy settings are aligned with
+          internal policy]
+
+
+============================================================
+ END OF REPORT
+============================================================
