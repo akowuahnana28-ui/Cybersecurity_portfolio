@@ -1,6 +1,6 @@
 # ONE-MONTH NETWORK SUMMARY
 
-**Author:** [Your Name]  
+**Author:** [Nana Akowuah]  
 **Summary Date:** 5 December 2026  
 **Period Covered:** Days 21–30 of the MyFirstHack curriculum  
 **Purpose:** Consolidate the past month of network learning into a portfolio-ready reflection
