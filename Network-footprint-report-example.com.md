@@ -60,7 +60,7 @@ RDAP/WHOIS data lists the domain as registered on 14 August 1995, with an expiry
 **Registrar / registry label:** `RESERVED-Internet Assigned Numbers Authority` (IANA ID 376 in the WHOIS result).   
 **Registration date:** 14 August 1995.  
 **Expiration date:** 13 August 2027.   
-**Registrant:** No individual or business registrant details were established in the public result reviewed. IANA identifies the domain as reserved for documentation. [1][5]  
+**Registrant:** No individual or business registrant details were established in the public result reviewed. IANA identifies the domain as reserved for documentation. 
 **Contact email:** Not established from the public result reviewed.  
 **Domain age:** Approximately 31 years and 3 months as of 25 November 2026.
 
