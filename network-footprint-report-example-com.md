@@ -1,6 +1,6 @@
 # NETWORK FOOTPRINT REPORT
 
-**Analyst:** [Your Name / GitHub Handle]  
+**Analyst:** [Nana Akowuah]  
 **Analysis Date:** 25 November 2026  
 **Engagement:** Passive Reconnaissance of `example.com`  
 **Methodology:** Public DNS records → RDAP/WHOIS → Certificate Transparency → Public website metadata  
